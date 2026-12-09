@@ -1,0 +1,39 @@
+/* Vlastní styly pouze pro vzhled karet a otočení přes třídu .otocena */
+.karta {
+  height: 110px;
+  background-color: #1e293b;
+  border-radius: 0.5rem;
+  padding: 0.4rem;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.karta:hover {
+  transform: scale(1.02);
+}
+
+.karta img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.35rem;
+  display: none; /* Skryté, dokud karta nemá třídu .otocena */
+}
+
+.karta.otocena {
+  background-color: #e2e8f0;
+}
+
+.karta.otocena img {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .karta {
+    height: 130px;
+  }
+}
