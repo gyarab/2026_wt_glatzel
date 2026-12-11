@@ -1,17 +1,17 @@
 # Pexeso
 
-Autor: [Tvoje Jméno Příjmení]
+Autor: Ondřej Glatzel
 
-Jednoduché kočičí pexeso v HTML, Bootstrapu a JavaScriptu. Zatím je to rozpracovaná verze na kontrolní den: funguje mřížka, generování karet a otáčení dvojic. Počítadlo tahů/skóre/času, konec hry a tlačítko Nová hra budou následovat dál.
+Jednoduché kočičí pexeso v HTML, Bootstrapu a JavaScriptu. Zatím je to rozpracovaná verze na kontrolní den: funguje mřížka, přiřazování karet a otáčení dvojic. Počítadlo tahů, skóre nebo čas, konec hry a tlačítko Nová hra budou následovat dál.
 
 ## Jak hra funguje
 
-- **Na začátku:** z pole 8 obrázků udělám 16 karet (každý obrázek 2×), zamíchám je a přes JS (`createElement`, `appendChild`) je vložím na plochu. Všechny jsou na začátku zakryté (bez třídy `otocena`).
-- **Po kliknutí:** hráč kliká a hledá stejné dvojice. Pokud se zrovna nečeká na otočení různých karet (`zamknuto`), karta už není otočená a nekliká se znovu na tu samou první kartu, přidá se jí třída `otocena` a ukáže se obrázek.
+- **Na začátku:** v HTML je připravených 16 karet v mřížce. V JS vezmu pole 8 obrázků, zdvojím ho na 16 položek (`[...obrazky, ...obrazky]`), náhodně zamíchám (`.sort(() => Math.random() - 0.5)`) a jednotlivým kartám přiřadím obrázek (`img.src` a `dataset.obrazek`). Všechny karty jsou na začátku zakryté (bez třídy `otocena`).
+- **Po kliknutí:** hráč kliká na karty a hledá stejné dvojice. Pokud zrovna neběží pauza při neshodě (`zamknuto`), karta ještě není otočená (`otocena`) a nekliklo se znovu na tu samou první kartu, přidá se jí třída `otocena` a ukáže se obrázek.
   - **První karta:** uložím ji do `prvniKarta` a čekám na druhou.
-  - **Druhá karta:** uložím ji do `druhaKarta` a porovnám oba obrázky (`dataset.obrazek`).
-  - **Stejné:** nechám je otočené, vynuluju `prvniKarta` a `druhaKarta` a hraje se dál.
-  - **Různé:** na 1 sekundu (`1000 ms`) zamknu klikání (`zamknuto = true`), pak obě karty otočím zpět (`remove('otocena')`), vynuluju výběr a zase odemknu.
+  - **Druhá karta:** porovnám její obrázek (`karta.dataset.obrazek`) s `prvniKarta.dataset.obrazek`.
+  - **Stejné:** nechám obě karty otočené, vynuluju `prvniKarta` na `null` a hraje se dál.
+  - **Různé:** na 1 sekundu (`1000 ms`) zamknu klikání (`zamknuto = true`), uložím si odkaz na předchozí kartu a vynuluju `prvniKarta`. Po uplynutí času oběma kartám odeberu třídu `otocena` a nastavím `zamknuto = false`.
 - **Počítání (tahy / skóre / čas):** zatím se nic nepočítá, v další verzi chci přidat počítání tahů (případně i skóre nebo čas).
 - **Konec hry:** zatím není hotový, hra má skončit ve chvíli, kdy jsou otočené a spárované všechny páry (všech 16 karet).
 - **Nová hra:** zatím není hotová, má resetovat rozehranou hru i počítadla, znovu zamíchat karty a začít od začátku.
@@ -19,17 +19,11 @@ Jednoduché kočičí pexeso v HTML, Bootstrapu a JavaScriptu. Zatím je to rozp
 ## Rozhraní a responzivita
 
 Stránka je zatím v hrubém rozpracovaném stavu:
-- **Navbar:** horní lišta s odkazy na: (`uvod`, `hra`, `pravidla`), na menších displejích se sbalí do hamburgeru.
+- **Navbar:** horní lišta s odkazy na sekce (`uvod`, `hra`, `pravidla`), na menších displejích se sbalí do hamburgeru (`navbar-expand-md`).
 - **Úvod (`#uvod`):** základní úvod k doplnění.
-- **Hra (`#hra`):** hrací plocha (`#hraci-plocha`) s 16 kartami v `.container`. Mřížka má 4 sloupce (`row-cols-4`) a od `md` 6 sloupců (`row-cols-md-6`).
+- **Hra (`#hra`):** hrací plocha (`#hraci-plocha`) se 16 kartami v `.container` (aby nevznikal vodorovný posuvník). Mřížka má 4 sloupce (`row-cols-4`) a karty mají v CSS `aspect-ratio: 1 / 1`, aby byly čtvercové.
 - **Pravidla (`#pravidla`):** hrubý popis pravidel k doplnění.
 - **Patička (`footer`):** jméno autora.
-
-## Wireframy
-
-![Wireframe desktop](wireframe-desktop.jpg)
-
-![Wireframe mobil](wireframe-mobil.jpg)
 
 ## Assets
 
@@ -46,4 +40,4 @@ Obrázky v `hra/img/` (malá písmena, bez diakritiky a mezer, zmenšené):
 ## Zdroje a AI
 - **Obrázky:** Pinterest (`cat1.jpg` – `cat8.jpg`)
 - **Podklady:** zadání v repozitáři kurzu, dokumentace k Bootstrapu a MDN
-- **AI:** Gemini – pomohl s vysvětlit rozpracovaný kód. Pomohl mi ho opravovat, aby splnil zadání kontrolního terminu.
+- **AI:** Gemini – pomohl mi vysvětlit rozpracovaný kód a opravit ho tak, aby splňoval zadání kontrolního termínu.
