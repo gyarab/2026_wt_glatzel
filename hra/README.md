@@ -1,6 +1,6 @@
 # Pexeso s kočkami
 
-Autor: [Tvoje Jméno Příjmení]
+Autor: Ondřej Glatzel
 
 Jednoduché pexeso v HTML, Bootstrapu (`6.0.0-alpha.2`) a JavaScriptu. Hráč otáčí karty s kočkami, hledá stejné dvojice, sleduje tahy a nalezené páry a po dokončení hry může začít znovu.
 
@@ -53,4 +53,4 @@ Emoji:
 ## Zdroje a AI
 - **Obrázky:** Pinterest (`img/cat1.jpg` – `img/cat8.jpg`)
 - **Podklady:** zadání projektu, dokumentace k Bootstrapu (`6.0.0-alpha.2`) a MDN
-- **AI:** Gemini – pomohl s návrhem struktury, herní logikou v JS, úpravou `README.md` a vysvětlením kódu.
+- **AI:** Gemini – pomohl s návrhem struktury, herní logikou v JS, úpravou `README.md` a vysvětlením kódu. Kódu rozumím a umím ho vysvětlit.
